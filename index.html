@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Digital Access Hub – Program Finder</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="container">
+    <h1 id="app-title">Digital Access Hub</h1>
+    <p class="subtitle">Find local programs for affordable internet, devices, and digital-skills training.</p>
+  </header>
+
+  <main class="container">
+    <section aria-labelledby="search-title" class="card">
+      <h2 id="search-title">Search Programs</h2>
+      <form id="searchForm" class="grid" aria-describedby="form-help">
+        <div class="field">
+          <label for="zip">ZIP Code</label>
+          <input id="zip" name="zip" inputmode="numeric" pattern="[0-9]*" placeholder="e.g., 11201" aria-describedby="zip-help">
+          <small id="zip-help">Optional. Leave blank to view all programs.</small>
+        </div>
+
+        <div class="field">
+          <label for="category">Category</label>
+          <select id="category" name="category">
+            <option value="">All</option>
+            <option value="Internet">Internet</option>
+            <option value="Training">Training</option>
+            <option value="Devices">Devices</option>
+          </select>
+        </div>
+
+        <div class="actions">
+          <button id="searchBtn" type="submit">Search</button>
+          <button id="resetBtn" type="button">Reset</button>
+        </div>
+      </form>
+      <p id="form-help" class="muted">Tip: Press <kbd>Enter</kbd> to search. Fully keyboard-accessible; results announce below.</p>
+    </section>
+
+    <section aria-labelledby="results-title" class="card">
+      <h2 id="results-title">Results</h2>
+      <div id="status" role="status" aria-live="polite" class="muted">Enter a search to view programs.</div>
+      <ul id="results" class="list" aria-describedby="results-caption"></ul>
+      <p id="results-caption" class="muted">Programs listed show name, category, eligibility, and contact information.</p>
+    </section>
+  </main>
+
+  <footer class="container">
+    <p class="muted">Accessible design: high contrast, focus outlines, labels for inputs, and screen-reader announcements.</p>
+  </footer>
+
+  <script>
+    const $ = (sel) => document.querySelector(sel);
+
+    function render(items) {
+      const ul = $("#results");
+      ul.innerHTML = "";
+      if (!items.length) {
+        $("#status").textContent = "No programs found. Try clearing filters or using a nearby ZIP code.";
+        return;
+      }
+      $("#status").textContent = `${items.length} program(s) found.`;
+      for (const p of items) {
+        const li = document.createElement("li");
+        li.className = "list-item";
+        li.innerHTML = `
+          <div class="item-top">
+            <strong>${p.name}</strong>
+            <span class="chip">${p.category}</span>
+          </div>
+          <div class="item-body">
+            <div><strong>Provider:</strong> ${p.provider}</div>
+            <div><strong>ZIP:</strong> ${p.zip}</div>
+            <div><strong>Eligibility:</strong> ${p.eligibility}</div>
+            <div><strong>Contact:</strong> <a href="${p.link}" target="_blank" rel="noopener">Program page</a></div>
+          </div>
+        `;
+        ul.appendChild(li);
+      }
+    }
+
+    async function search(params = {}) {
+      const sp = new URLSearchParams(params);
+      const res = await fetch(`/api/programs?${sp.toString()}`);
+      const data = await res.json();
+      render(data.items || []);
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      // Initial load - show all
+      search();
+      $("#searchForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        search({ zip: $("#zip").value.trim(), category: $("#category").value });
+      });
+      $("#resetBtn").addEventListener("click", () => {
+        $("#zip").value = "";
+        $("#category").value = "";
+        $("#zip").focus();
+        search();
+      });
+
+      // Enter key on ZIP triggers search for extra convenience
+      $("#zip").addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          $("#searchBtn").click();
+        }
+      });
+    });
+  </script>
+</body>
+</html>

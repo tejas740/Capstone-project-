@@ -1,0 +1,20 @@
+* { box-sizing: border-box; }
+body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; line-height: 1.5; margin: 0; color: #111; background: #fafafa; }
+.container { width: min(960px, 92%); margin: 0 auto; padding: 1rem; }
+h1 { font-size: 1.8rem; margin: 0.5rem 0; }
+h2 { font-size: 1.3rem; margin-top: 0; }
+.subtitle { color: #333; margin: 0 0 1rem; }
+.card { background: #fff; border: 2px solid #222; border-radius: 12px; padding: 1rem; margin: 1rem 0; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; align-items: end; }
+.field label { display: block; font-weight: 600; margin-bottom: 0.25rem; }
+.field input, .field select { width: 100%; padding: 0.6rem 0.7rem; border: 2px solid #222; border-radius: 10px; font-size: 1rem; background: #fff; }
+.actions { display: flex; gap: 0.5rem; }
+button { border: 2px solid #111; background: #111; color: #fff; border-radius: 10px; padding: 0.6rem 0.9rem; font-weight: 700; cursor: pointer; }
+button:focus, input:focus, select:focus { outline: 3px solid #2b8a3e; outline-offset: 2px; }
+.muted { color: #555; }
+.list { list-style: none; padding: 0; margin: 0; }
+.list-item { border: 1px solid #ddd; border-radius: 10px; padding: 0.8rem; margin: 0.5rem 0; background: #fefefe; }
+.item-top { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; }
+.chip { display: inline-block; padding: 0.2rem 0.5rem; border-radius: 999px; border: 2px solid #111; font-size: 0.85rem; }
+kbd { border: 1px solid #111; padding: 0 0.25rem; border-radius: 4px; background: #f1f1f1; }
+footer { margin: 2rem 0; font-size: 0.95rem; }

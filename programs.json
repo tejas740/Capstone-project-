@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Affordable Connectivity Program (ACP)",
+    "category": "Internet",
+    "provider": "FCC",
+    "zip": 11201,
+    "eligibility": "Low-income households meeting federal criteria",
+    "link": "https://www.fcc.gov/acp"
+  },
+  {
+    "name": "NYC Connected: LinkNYC Wi\u2011Fi",
+    "category": "Internet",
+    "provider": "NYC",
+    "zip": 10001,
+    "eligibility": "Open public Wi\u2011Fi (no eligibility)",
+    "link": "https://www.link.nyc/"
+  },
+  {
+    "name": "Community Tech Workshops",
+    "category": "Training",
+    "provider": "Local Library",
+    "zip": 11201,
+    "eligibility": "Open to residents; registration required",
+    "link": "https://www.bklynlibrary.org/"
+  },
+  {
+    "name": "Device Donation & Refurbish",
+    "category": "Devices",
+    "provider": "Nonprofit",
+    "zip": 11215,
+    "eligibility": "Proof of need; limited supply",
+    "link": "https://example.org/device-donation"
+  },
+  {
+    "name": "Bronx Digital Skills Bootcamp",
+    "category": "Training",
+    "provider": "Community Center",
+    "zip": 10451,
+    "eligibility": "Residents of the Bronx; free",
+    "link": "https://example.org/bronx-bootcamp"
+  }
+]
